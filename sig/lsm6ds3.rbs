@@ -1,0 +1,50 @@
+class LSM6DS3
+  ADDRESS_LOW: Integer
+  ADDRESS_HIGH: Integer
+
+  REG_WHO_AM_I: Integer
+  DEVICE_ID: Integer
+
+  REG_CTRL1_XL: Integer
+  REG_CTRL2_G: Integer
+  REG_CTRL3_C: Integer
+  REG_STATUS: Integer
+  REG_OUT_TEMP_L: Integer
+  REG_OUTX_L_G: Integer
+  REG_OUTX_L_XL: Integer
+
+  ACC_RANGE_2G: Integer
+  ACC_RANGE_16G: Integer
+  ACC_RANGE_4G: Integer
+  ACC_RANGE_8G: Integer
+
+  GYR_RANGE_250DPS: Integer
+  GYR_RANGE_125DPS: Integer
+  GYR_RANGE_500DPS: Integer
+  GYR_RANGE_1000DPS: Integer
+  GYR_RANGE_2000DPS: Integer
+
+  ODR_POWER_DOWN: Integer
+  ODR_12_5HZ: Integer
+  ODR_26HZ: Integer
+  ODR_52HZ: Integer
+  ODR_104HZ: Integer
+  ODR_208HZ: Integer
+  ODR_416HZ: Integer
+  ODR_833HZ: Integer
+  ODR_1660HZ: Integer
+
+  ACC_SENSITIVITY: Hash[Integer, Float]
+  GYR_SENSITIVITY: Hash[Integer, Float]
+
+  attr_reader address: Integer
+  attr_reader acc_range: Integer
+  attr_reader gyr_range: Integer
+
+  def initialize: (I2C i2c, ?address: Integer?, ?acc_range: Integer, ?gyr_range: Integer, ?odr: Integer) -> void
+  def read_acceleration: () -> Array[Float]
+  def read_gyroscope: () -> Array[Float]
+  def read_all: () -> Hash[Symbol, Array[Float] | Float]
+  def read_temperature: () -> Float
+  def reset: () -> void
+end
