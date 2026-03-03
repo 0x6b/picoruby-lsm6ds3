@@ -1,6 +1,6 @@
 # picoruby-lsm6ds3
 
-[LSM6DS3](https://ja.aliexpress.com/item/1005008671494591.html) 6-axis IMU (accelerometer + gyroscope) driver for PicoRuby.
+[LSM6DS3](https://ja.aliexpress.com/item/1005008671494591.html) 6-axis IMU (accelerometer + gyroscope) with temperature driver for PicoRuby.
 
 ## Wiring
 
