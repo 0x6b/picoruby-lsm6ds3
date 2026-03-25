@@ -1,15 +1,15 @@
 # picoruby-lsm6ds3
 
-[LSM6DS3](https://ja.aliexpress.com/item/1005008671494591.html) 6-axis IMU (accelerometer + gyroscope) driver for PicoRuby.
+[LSM6DS3/LSM6DS3TR-C](https://www.lcsc.com/datasheet/C95230.pdf) 6-axis IMU (accelerometer + gyroscope) with temperature driver for PicoRuby. Supports both LSM6DS3 (WHO_AM_I: 0x69) and LSM6DS3TR-C (WHO_AM_I: 0x6A).
 
 ## Wiring
 
-| LSM6DS3 Breakout | RP2040    |
-| ---------------- | --------- |
-| 3V3              | 3V3 (OUT) |
-| GND              | GND       |
-| SDA              | GP4       |
-| SCL              | GP5       |
+| LSM6DS3/LSM6DS3TR-C | RP2040    |
+| ------------------- | --------- |
+| 3V3                 | 3V3 (OUT) |
+| GND                 | GND       |
+| SDA                 | GP4       |
+| SCL                 | GP5       |
 
 SAO pin determines the I2C address: LOW = 0x6A, HIGH = 0x6B. The driver auto-detects both.
 

@@ -3,7 +3,8 @@ class LSM6DS3
   ADDRESS_HIGH: Integer
 
   REG_WHO_AM_I: Integer
-  DEVICE_ID: Integer
+  DEVICE_ID_LSM6DS3: Integer
+  DEVICE_ID_LSM6DS3TR: Integer
 
   REG_CTRL1_XL: Integer
   REG_CTRL2_G: Integer
