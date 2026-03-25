@@ -7,7 +7,8 @@ class LSM6DS3
 
   # Device identification
   REG_WHO_AM_I = 0x0F
-  DEVICE_ID    = 0x69
+  DEVICE_ID_LSM6DS3    = 0x69
+  DEVICE_ID_LSM6DS3TR  = 0x6A
 
   # Control registers
   REG_CTRL1_XL = 0x10  # Accelerometer: ODR[7:4] | FS_XL[3:2] | BW_XL[1:0]
@@ -145,12 +146,14 @@ class LSM6DS3
         # Try next address
       end
     end
-    raise "LSM6DS3 not found at 0x6A or 0x6B"
+    raise "LSM6DS3/LSM6DS3TR not found at 0x6A or 0x6B"
   end
 
   def verify_device_id
     id = read_registers(REG_WHO_AM_I, 1)[0]
-    raise "Invalid device ID: 0x#{id.to_s(16)} (expected 0x#{DEVICE_ID.to_s(16)})" unless id == DEVICE_ID
+    unless id == DEVICE_ID_LSM6DS3 || id == DEVICE_ID_LSM6DS3TR
+      raise "Invalid device ID: 0x#{id.to_s(16)} (expected 0x69 or 0x6A)"
+    end
   end
 
   def configure(acc_range, gyr_range, odr)
